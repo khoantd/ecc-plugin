@@ -133,6 +133,8 @@ def check_readme(errors: list[str]) -> None:
         fail(errors, "README.md must document the canonical khoantd/ecc-plugin URL")
     if "LICENSE" not in readme:
         fail(errors, "README.md must mention LICENSE")
+    if "Installation for AI agents" not in readme:
+        fail(errors, "README.md must include Installation for AI agents")
 
 
 def parse_frontmatter(text: str) -> dict[str, str]:

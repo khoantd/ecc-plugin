@@ -35,6 +35,7 @@ Add first-class Claude Code and Grok Build support to the `ecc-custom` plugin wh
 - P1 F11: manuals inventory 80 SDLC skills + charter + optional companions
 - P1 F12: `agent-continuity` is plugin-portable and lists Grok Build
 - P1 F13: marketplace owner URL aligned; icon still omitted
+- README now has an **Installation for AI agents** section with host-specific steps, verification, and stop conditions
 
 ## In progress
 
@@ -43,7 +44,7 @@ Add first-class Claude Code and Grok Build support to the `ecc-custom` plugin wh
 
 ## Next
 
-1. User reviews the P1 changes and asks to commit if they want them saved
+1. User reviews the P1 changes and the AI-agent install section, then asks to commit if they want them saved
 2. Optional P2: CI for manifests/frontmatter/links, CHANGELOG, T3 right-sizing, companion fallback
 3. User installs/loads the plugin in Claude Code and Grok Build
 4. Optional icon only if submitting to official directories

@@ -8,6 +8,8 @@ A customized, full-lifecycle **Agile / Scrum Engineering Harness** (`ecc-custom`
 - **Input-quality-first model routing** — flagship reasoning for definition, architecture, and audit; host default model for frozen-spec execution. Antigravity uses Gemini Neon / Helium; Claude Code and Grok Build map those tiers to the host flagship and default models
 - **5-gate Maker-Checker sign-off** — developers never self-approve their own code
 
+**AI agents:** if the user asks you to install or load this plugin, follow [Installation for AI agents](#installation-for-ai-agents).
+
 ## Source of truth
 
 | Document | Purpose |
@@ -117,6 +119,113 @@ npm i -g ecc-universal
 ```
 
 This installs the `ecc`, `ecc-universal`, `ecc-install`, `ecc-memory-mcp`, `ecc-plan-canvas`, and `ecc-control-pane` CLIs globally without colliding with `ecc-custom`.
+
+---
+
+## Installation for AI agents
+
+Use this section when the user asks you to install, load, enable, or set up `ecc-custom`. Follow it in order. Do not invent a different installer, package name, or destination folder.
+
+### 1. Confirm approval and host
+
+1. Installing a plugin is a human approval gate. Proceed only if the user explicitly asked to install or load this plugin.
+2. Identify the host: **Antigravity**, **Claude Code**, or **Grok Build**. If the host is unclear, ask once.
+3. Keep the plugin `name` as `ecc-custom` and the install folder name as `ecc-custom` so it can sit beside upstream `ecc`.
+4. Use only the canonical repository: `https://github.com/khoantd/ecc-plugin`.
+
+### 2. Install only plugin files
+
+Ship or copy these paths:
+
+- `plugin.json`
+- `.claude-plugin/`
+- `.cursor-plugin/`
+- `skills/`
+- `agents/`
+- `rules/`
+- `HOW-WE-WORK.md`
+- `README.md`
+- `LICENSE`
+- `scripts/validate-plugin.py`
+
+Do **not** copy local workspace scaffolding into the install destination: `.cursor/`, `.claude/`, `.kiro/`, `.agents/`, root `AGENTS.md`, `GEMINI.md`, or `tasks/`. Workspace `.claude/` is not the Claude plugin manifest. The Claude plugin manifest is `.claude-plugin/plugin.json`.
+
+### 3. Install for the detected host
+
+**Antigravity**
+
+```bash
+git clone https://github.com/khoantd/ecc-plugin.git ~/.gemini/config/plugins/ecc-custom
+```
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/khoantd/ecc-plugin.git "$env:USERPROFILE\.gemini\config\plugins\ecc-custom"
+```
+
+**Claude Code** — one session from a local checkout:
+
+```bash
+claude --plugin-dir "/path/to/ecc-plugin"
+```
+
+**Claude Code** — marketplace install:
+
+```bash
+claude plugin marketplace add khoantd/ecc-plugin
+claude plugin install ecc-custom@ecc-custom
+```
+
+**Grok Build Agents Window** — copy the checkout to `~/.cursor/plugins/local/ecc-custom`. Do not use a symlink that resolves outside that folder. Ask the user to reload the Agents Window, then confirm skills, agents, and rules in Customize.
+
+**Grok Build Terminal UI** — one session:
+
+```bash
+grok --plugin-dir "/path/to/ecc-plugin"
+```
+
+**Grok Build Terminal UI** — persistent copy:
+
+```bash
+mkdir -p ~/.grok/plugins
+cp -R "/path/to/ecc-plugin" ~/.grok/plugins/ecc-custom
+```
+
+### 4. Verify the install
+
+From the plugin root:
+
+```bash
+python3 scripts/validate-plugin.py
+```
+
+On Claude Code, also run:
+
+```bash
+claude plugin validate .
+```
+
+Confirm these exist after install: `plugin.json`, `skills/ecc-operating-charter/SKILL.md`, `agents/ecc-po.md`, and `rules/ecc-operating-charter.mdc`.
+
+### 5. First session after install
+
+1. Load skill `ecc-operating-charter` (Claude Code: `/ecc-custom:ecc-operating-charter`).
+2. Right-size the user's request: T1 hotfix, T2 story, T3 epic, or T4 incident.
+3. Load only the matching `rules/*.mdc` files for the work in front of you. Load `HOW-WE-WORK.md` for T3, conflict, or onboarding.
+4. Dispatch the owning `ecc-*` role. Developers never self-approve.
+5. Ask before installing companion skills (Stitch, Taste, Emil, find-skills), pushing to `main`, destructive database work, auth/secret changes, or live production mutations.
+
+### 6. Stop conditions
+
+Stop and ask the user if:
+
+- the destination folder already contains a different `ecc-custom` checkout
+- the host is unknown
+- install would overwrite unrelated plugins
+- companion plugins are required for the requested design pipeline and are not installed
+
+Do not rename this plugin to `ecc`. Do not install it into a folder named `ecc`.
 
 ---
 
