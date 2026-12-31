@@ -16,8 +16,9 @@
 - **Content:** Markdown skills (`skills/*/SKILL.md`), role subagents (`agents/ecc-*.md`), operating rules (`HOW-WE-WORK.md`, `rules/AGENTS.md`, `rules/ecc-operating-charter.mdc`).
 - **Executable code in-plugin:** `skills/impeccable/scripts/` (live browser UI helpers), `skills/systematic-debugging/find-polluter.sh`.
 - **Runtime target:** TypeScript / React / Next.js / PostgreSQL / Playwright / k6 (encoded as skill guidance, not as app source).
-- **Workspace overlays (untracked):** `class-ai-agent` scaffolding — `.cursor/`, `.claude/`, `.kiro/`, `.agents/`, `.agent/rules/`, `AGENTS.md`, `GEMINI.md`.
+- **Workspace overlays (gitignored, local only):** `class-ai-agent` scaffolding — `.cursor/`, `.claude/`, `.kiro/`, `.agents/`, `.agent/rules/`, `AGENTS.md`, `GEMINI.md`, `tasks/`.
 - **No** root `package.json`, lockfile, or `.env.example`. This repo is a plugin distribution, not a runnable application.
+- **License:** MIT (`LICENSE`), retaining upstream ECC copyright.
 
 ## Layout
 
@@ -65,7 +66,8 @@
 |--------|---------|
 | Install (Antigravity) | Clone into `~/.gemini/config/plugins/ecc-custom` |
 | Load (Claude Code, one session) | `claude --plugin-dir "<repo>"` |
-| Install (Claude Code marketplace) | `claude plugin marketplace add noahpetshop89-dev/ecc-plugin` then `claude plugin install ecc-custom@ecc-custom` |
+| Install (Claude Code marketplace) | `claude plugin marketplace add khoantd/ecc-plugin` then `claude plugin install ecc-custom@ecc-custom` |
+| Validate (packaging) | `python3 scripts/validate-plugin.py` |
 | Validate (Claude Code) | `claude plugin validate .` |
 | Load (Grok Build TUI) | `grok --plugin-dir "<repo>"` |
 | Local Grok Agents Window test | Copy repo to `~/.cursor/plugins/local/ecc-custom` |
@@ -84,7 +86,7 @@
 
 - Install as folder `ecc-custom` so it can sit beside upstream `affaan-m/ECC` (`name: "ecc"`).
 - Process model: one owning role per phase; Maker ≠ Checker; T1 hotfix through T4 incident tracks; 5-gate sign-off.
-- Git remote currently tracks `https://github.com/khoantd/ecc-plugin`; manifests list `https://github.com/noahpetshop89-dev/ecc-plugin`.
-- Untracked scaffolding (`.cursor/`, `.claude/`, `.kiro/`, `.agents/`, `AGENTS.md`, `GEMINI.md`, `tasks/`, `.gitignore`) is present locally and is not part of the original plugin commits. Do not confuse workspace `.claude/` scaffolding with `.claude-plugin/` host support.
+- Canonical GitHub repo is `https://github.com/khoantd/ecc-plugin`. Manifests, marketplace catalogs, and README install commands use that owner.
+- Local class-ai-agent scaffolding stays on disk for this workspace and is gitignored so plugin clones do not receive it. Do not confuse workspace `.claude/` scaffolding with `.claude-plugin/` host support.
 - Claude Code does not load plugin-root `CLAUDE.md`; use `ecc-operating-charter`.
-- `claude plugin validate .` passes. Anthropic directory submission would also need a LICENSE and icon; that is out of scope.
+- `python3 scripts/validate-plugin.py` and `claude plugin validate .` pass. Directory submission still wants an icon; that remains optional.

@@ -7,24 +7,25 @@
 | Field | Value |
 |-------|-------|
 | **Updated** | 2026-12-31 |
-| **Phase** | review |
+| **Phase** | build |
 | **Tool** | cursor |
 | **Persona** | _(none)_ |
 
 ## Goal
 
-Add first-class Claude Code and Grok Build support to the `ecc-custom` plugin while keeping the Antigravity layout working.
+Add first-class Claude Code and Grok Build support to the `ecc-custom` plugin while keeping the Antigravity layout working. Current work: implement the P0 best-practice fixes.
 
 ## Done
 
 - Mapped the repository (onboarding complete)
-- Added `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`
-- Added `.cursor-plugin/plugin.json` and `.cursor-plugin/marketplace.json`
-- Added `skills/ecc-operating-charter/SKILL.md` and `rules/ecc-operating-charter.mdc`
-- Documented host install in `README.md` and host dispatch in `HOW-WE-WORK.md`
-- Added host model mapping on all 9 role agents
-- `claude plugin validate .` passed (exit 0); `--strict` also passed
-- README rewritten for Antigravity, Claude Code, and Grok Build using `khoantd/ecc-plugin` install URLs
+- Added Claude Code and Grok Build host manifests and operating charter
+- README documents Antigravity, Claude Code, and Grok Build install
+- Best-practice review delivered
+- Canonicalized repo URLs to `khoantd/ecc-plugin`
+- Added MIT `LICENSE` (upstream Affaan Mustafa + ecc-custom contributors) and `license: MIT` on host manifests
+- Gitignored and untracked class-ai-agent scaffolding; local copies remain on disk
+- Fixed dangling refs, mojibake, and stray YAML in `rules/AGENTS.md`
+- Added `scripts/validate-plugin.py`; validator PASS; `claude plugin validate .` and `--strict` passed
 
 ## In progress
 
@@ -33,29 +34,34 @@ Add first-class Claude Code and Grok Build support to the `ecc-custom` plugin wh
 
 ## Next
 
-1. User installs/loads the plugin in Claude Code (`claude --plugin-dir`) and Grok Build (`grok --plugin-dir` or copy to plugin dirs)
-2. Optional: add LICENSE/icon only if submitting to official directories
-3. Commit when the user asks
+1. User reviews the P0 changes and asks to commit if they want them saved
+2. Optional P1: shorten always-apply rules, align skill names, plugin-relative impeccable paths
+3. User installs/loads the plugin in Claude Code and Grok Build
+4. Optional icon only if submitting to official directories
 
 ## Decisions
 
-- Keep plugin name `ecc-custom` and reuse existing `skills/` + `agents/` rather than copying trees into `.claude/skills/`
-- Claude always-on instructions ship as a skill because plugin-root `CLAUDE.md` is not loaded
-- Grok Agents Window needs `.cursor-plugin/plugin.json` to load rules and agents; root `plugin.json` covers Agent Plugins skills
-- Did not invent a LICENSE; directory submission is out of scope
+- Canonical GitHub owner is `khoantd`, matching this checkout's `origin` and README install URLs
+- LICENSE is MIT because upstream `affaan-m/ECC` is MIT; copyright keeps Affaan Mustafa and adds ecc-custom contributors
+- Scaffolding remains locally for Cursor/Claude/Kiro work in this workspace, but is no longer part of the plugin git tree
+- `.agent/SESSION.md` and `.agent/PROJECT.md` stay tracked for maintainer continuity
+- Did not commit; user did not ask
 
 ## Gotchas
 
 - Clone/install folder name should stay `ecc-custom`
 - Grok Agents Window skips local-plugin symlinks that resolve outside `~/.cursor/plugins/local`
-- Workspace `.claude/` is untracked scaffolding, not the Claude plugin manifest
-- Local git remote is `khoantd/ecc-plugin`; README/manifests still use `noahpetshop89-dev/ecc-plugin`
+- Workspace `.claude/` is scaffolding, not the Claude plugin manifest
+- `git rm --cached` staged scaffolding deletions; files still exist locally
+- `claude plugin validate .` warns that no icon is present
+- `tasks/` is gitignored; local `tasks/todo.md` is still used for this workspace
 
 ## Pointers
 
 | Item | Location |
 |------|----------|
 | Spec | `SPEC.md` |
-| Tasks | `tasks/todo.md` |
+| Tasks | `tasks/todo.md` (local, gitignored) |
 | Branch | `main` |
-| Key files | `.claude-plugin/`, `.cursor-plugin/`, `skills/ecc-operating-charter/`, `README.md`, `HOW-WE-WORK.md` |
+| Key files | `LICENSE`, `scripts/validate-plugin.py`, `.claude-plugin/`, `.cursor-plugin/`, `rules/AGENTS.md`, `README.md` |
+| Review canvas | `/Users/macbook/.cursor/projects/Volumes-Data-Software-Development-TypeScript-ecc-plugin/canvases/ecc-plugin-best-practices-review.canvas.tsx` |

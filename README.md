@@ -31,7 +31,9 @@ ecc-plugin/
 ├── skills/                          # 80 SDLC skills + ecc-operating-charter
 ├── agents/                          # ecc-*.md role subagents
 ├── rules/                           # AGENTS.md + ecc-operating-charter.mdc
+├── scripts/validate-plugin.py       # Packaging checks
 ├── HOW-WE-WORK.md
+├── LICENSE
 └── README.md
 ```
 
@@ -162,6 +164,17 @@ npx skills add <owner/repo>
 
 ---
 
+## License
+
+This plugin is released under the [MIT License](LICENSE). It is a custom fork of [`affaan-m/ecc`](https://github.com/affaan-m/ecc), which is also MIT-licensed. Keep the upstream copyright notice when you redistribute.
+
+Validate packaging with:
+
+```bash
+python3 scripts/validate-plugin.py
+claude plugin validate .
+```
+
 ## Attribution
 
-Based on [`affaan-m/ecc`](https://github.com/affaan-m/ecc) by Affaan Mustafa. Host manifests: [`plugin.json`](plugin.json), [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json).
+Based on [`affaan-m/ecc`](https://github.com/affaan-m/ecc) by Affaan Mustafa. Host manifests: [`plugin.json`](plugin.json), [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json). Canonical repository: [`khoantd/ecc-plugin`](https://github.com/khoantd/ecc-plugin).

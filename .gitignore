@@ -1,1 +1,15 @@
 .codegraph/
+.DS_Store
+.env
+.env.*
+node_modules/
+
+# Local IDE scaffolding is not part of the ecc-custom plugin distribution.
+.cursor/
+.claude/
+.kiro/
+.agents/
+.agent/rules/
+/AGENTS.md
+/GEMINI.md
+/tasks/

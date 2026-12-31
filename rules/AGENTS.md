@@ -27,7 +27,7 @@ Before ANY commit:
 
 If security issue found:
 1. STOP immediately
-2. Use **security-reviewer** agent
+2. Use the **ecc-qe** role with the **security-review** skill
 3. Fix CRITICAL issues before continuing
 4. Rotate any exposed secrets
 5. Review entire codebase for similar issues
@@ -41,8 +41,8 @@ ALWAYS create new objects, NEVER mutate existing ones:
 
 ```
 // Pseudocode
-WRONG:  modify(original, field, value) â†’ changes original in-place
-CORRECT: update(original, field, value) â†’ returns new copy with change
+WRONG:  modify(original, field, value) -> changes original in-place
+CORRECT: update(original, field, value) -> returns new copy with change
 ```
 
 Rationale: Immutable data prevents hidden side effects, makes debugging easier, and enables safe concurrency.
@@ -70,7 +70,7 @@ Rationale: Immutable data prevents hidden side effects, makes debugging easier, 
   from a single implementation, no factory for one product, no config option
   for a value that never varies. A deliberate boundary is not speculative: a
   repository interface that isolates business logic from storage (see
-  `patterns.md`) earns its place at the first implementation
+  `backend-patterns`) earns its place at the first implementation
 
 ## File Organization
 
@@ -158,14 +158,14 @@ MANDATORY workflow:
 
 ## Troubleshooting Test Failures
 
-1. Use **tdd-guide** agent
+1. Use **ecc-be-dev** or **ecc-fe-dev** with the **tdd-workflow** skill
 2. Check test isolation
 3. Verify mocks are correct
 4. Fix implementation, not tests (unless tests are wrong)
 
 ## Agent Support
 
-- **tdd-guide** - Use PROACTIVELY for new features, enforces write-tests-first
+- **tdd-workflow** - Use PROACTIVELY for new features, enforces write-tests-first
 
 ## Test Structure (AAA Pattern)
 
@@ -196,16 +196,9 @@ test('falls back to substring search when Redis is unavailable', () => {})
 ```
 
 ---
----
-paths:
-  - "**/*.ts"
-  - "**/*.tsx"
-  - "**/*.js"
-  - "**/*.jsx"
----
 # TypeScript/JavaScript Coding Style
 
-> This file extends [common/coding-style.md](../common/coding-style.md) with TypeScript/JavaScript specific content.
+> TypeScript/JavaScript-specific coding style for this plugin.
 
 ## Types and Interfaces
 
@@ -394,19 +387,11 @@ const validated: UserInput = userSchema.parse(input)
 
 - No `console.log` statements in production code
 - Use proper logging libraries instead
-- See hooks for automatic detection
 
----
----
-paths:
-  - "**/*.ts"
-  - "**/*.tsx"
-  - "**/*.js"
-  - "**/*.jsx"
 ---
 # TypeScript/JavaScript Security
 
-> This file extends [common/security.md](../common/security.md) with TypeScript/JavaScript specific content.
+> TypeScript/JavaScript-specific security rules for this plugin.
 
 ## Secret Management
 
@@ -424,7 +409,7 @@ if (!apiKey) {
 
 ## Agent Support
 
-- Use **security-reviewer** skill for comprehensive security audits
+- Use the **security-review** skill for comprehensive security audits
 
 ---
 # Agile / Scrum SDLC Role-to-Skill Routing

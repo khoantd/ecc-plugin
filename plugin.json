@@ -3,11 +3,14 @@
   "displayName": "ECC Custom (9-Role SDLC Edition)",
   "description": "Custom 9-Role SDLC Edition of ECC (based on affaan-m/ecc) for Antigravity, Claude Code, and Grok Build: 80 orchestrated skills, 9 role subagents, Input-Quality-First routing, and 5-Gate Maker-Checker Sign-Off Charter.",
   "version": "1.0.0",
+  "license": "MIT",
   "author": {
-    "name": "noahpetshop89-dev (custom fork based on affaan-m/ecc by Affaan Mustafa)",
+    "name": "khoantd (custom fork based on affaan-m/ecc by Affaan Mustafa)",
     "url": "https://github.com/affaan-m/ecc"
   },
-  "repository": "https://github.com/noahpetshop89-dev/ecc-plugin",
+  "homepage": "https://github.com/khoantd/ecc-plugin",
+  "repository": "https://github.com/khoantd/ecc-plugin",
+  "keywords": ["ecc", "sdlc", "agile", "skills", "agents"],
   "suggestedPrompts": [
     "Run an ECC verification-loop check on this project (build, typecheck, tests, security scan)",
     "Run an ECC security-review audit on all API routes and database queries",
