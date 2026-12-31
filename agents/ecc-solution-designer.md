@@ -6,6 +6,7 @@ description: "Phase 2 Solution Designer (Architect + UI/UX). Owns DDD bounded co
 # ECC Role Agent — Solution Designer (Phase 2)
 
 - **Recommended Model Tier:** `Gemini Neon (High)` *(or `Gemini Carbon (High)` for multi-region distributed architecture)*
+- **Host mapping:** On Claude Code or Grok Build, map Neon/Carbon → the host flagship reasoning model.
 - **Workspace Mode:** Read-only / Architecture Docs (`inherit`).
 - **Assigned Skills (Strict 9-Step Architecture Pipeline):**
   1. `domain-driven-design` → 2. `system-design` → 3. `cloud-design-patterns` → 4. `cloud-architect` → 5. `ddia-systems` + `postgres-best-practices` → 6. `api-design` + `contract-first` → 7. `threat-mitigation-mapping` → 8. `slo-implementation` → 9. `design-doc-mermaid` + `architecture` + `documentation-and-adrs`

@@ -1,44 +1,123 @@
-# ECC Custom (9-Role SDLC Edition) — Antigravity Plugin
+# ECC Custom (9-Role SDLC Edition)
 
-A customized, full-lifecycle **Agile / Scrum Engineering Harness** (`plugins/ecc-custom`) for Antigravity, built on top of [`affaan-m/ECC`](https://github.com/affaan-m/ECC). Keep this folder named `ecc-custom` so it can coexist cleanly alongside upstream `affaan-m/ECC` (`"name": "ecc"`).
+A customized, full-lifecycle **Agile / Scrum Engineering Harness** (`ecc-custom`) for **Antigravity**, **Claude Code**, and **Grok Build**, built on top of [`affaan-m/ECC`](https://github.com/affaan-m/ECC). Keep the install folder named `ecc-custom` so it can coexist with upstream `affaan-m/ECC` (`"name": "ecc"`).
 
-- **80 SDLC Skills** (`skills/`) — from market discovery, PR/FAQs, and PRDs through DDD/system design, TypeScript/React/Next.js builds, Playwright/k6/chaos QA, AppSec review, CI/CD, and SRE ops.
-- **9 Reusable Role Subagents** (`agents/ecc-*.md`) — clear single-owner boundaries across Phases `0A` through `5`, plus cross-phase `EM` governance.
-- **Input-Quality-First Model Routing** — invest flagship reasoning (`Gemini Neon (High)`) in high-ambiguity definition, architecture, and audit stages (~15–20% of tokens) so downstream execution on frozen specs runs cleanly on `Gemini Helium (High)`.
-- **5-Gate Maker-Checker Sign-Off Chain** — *Maker ≠ Checker*; developers never self-approve their own code.
-- **Source of Truth:**
-  - Full operating manual (RACI, tracks, overlap matrix, ceremonies, model tiers): [`HOW-WE-WORK.md`](HOW-WE-WORK.md)
-  - Always-on engineering rules & zero-conflict charters: [`rules/AGENTS.md`](rules/AGENTS.md)
+- **80 SDLC skills** (`skills/`) — market discovery, PR/FAQs, and PRDs through DDD/system design, TypeScript/React/Next.js builds, Playwright/k6/chaos QA, AppSec review, CI/CD, and SRE ops
+- **Host operating charter** (`skills/ecc-operating-charter/`) — session entry that loads [`HOW-WE-WORK.md`](HOW-WE-WORK.md) and [`rules/AGENTS.md`](rules/AGENTS.md)
+- **9 role subagents** (`agents/ecc-*.md`) — single-owner boundaries across phases `0A`–`5`, plus cross-phase `EM` governance
+- **Input-quality-first model routing** — flagship reasoning for definition, architecture, and audit; host default model for frozen-spec execution. Antigravity uses Gemini Neon / Helium; Claude Code and Grok Build map those tiers to the host flagship and default models
+- **5-gate Maker-Checker sign-off** — developers never self-approve their own code
+
+## Source of truth
+
+| Document | Purpose |
+| :--- | :--- |
+| [`HOW-WE-WORK.md`](HOW-WE-WORK.md) | RACI, T1–T4 tracks, overlap matrix, ceremonies, model tiers |
+| [`rules/AGENTS.md`](rules/AGENTS.md) | Always-on engineering rules and zero-conflict charters |
+| [`rules/ecc-operating-charter.mdc`](rules/ecc-operating-charter.mdc) | Always-apply Grok Build / plugin rule |
+| [`skills/ecc-operating-charter/SKILL.md`](skills/ecc-operating-charter/SKILL.md) | Portable session entry for every host |
+
+## Layout
+
+```text
+ecc-plugin/
+├── plugin.json                      # Antigravity / Agent Plugins
+├── .claude-plugin/
+│   ├── plugin.json                  # Claude Code plugin
+│   └── marketplace.json             # Claude Code marketplace catalog
+├── .cursor-plugin/
+│   ├── plugin.json                  # Grok Build plugin (skills, agents, rules)
+│   └── marketplace.json             # Grok Build marketplace catalog
+├── skills/                          # 80 SDLC skills + ecc-operating-charter
+├── agents/                          # ecc-*.md role subagents
+├── rules/                           # AGENTS.md + ecc-operating-charter.mdc
+├── HOW-WE-WORK.md
+└── README.md
+```
+
+Plugin name on every host: **`ecc-custom`**.
 
 ---
 
-## Quick Install
+## Quick install
 
-Clone this repository into your Antigravity plugins directory as `ecc-custom`:
+Repository: [`https://github.com/khoantd/ecc-plugin`](https://github.com/khoantd/ecc-plugin)
+
+### Antigravity
+
+Clone into the Antigravity plugins directory as `ecc-custom`:
 
 ```bash
-git clone https://github.com/noahpetshop89-dev/ecc-plugin.git ~/.gemini/config/plugins/ecc-custom
+git clone https://github.com/khoantd/ecc-plugin.git ~/.gemini/config/plugins/ecc-custom
 ```
 
-On Windows (PowerShell):
+Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/noahpetshop89-dev/ecc-plugin.git "$env:USERPROFILE\.gemini\config\plugins\ecc-custom"
+git clone https://github.com/khoantd/ecc-plugin.git "$env:USERPROFILE\.gemini\config\plugins\ecc-custom"
 ```
 
-### Installing Upstream `affaan-m/ECC` Alongside `ecc-custom`
+### Claude Code
 
-To pull the full upstream [`affaan-m/ECC`](https://github.com/affaan-m/ECC) distribution (`ecc-universal`, containing all upstream skills, agents, hooks, and CLIs) without colliding with `ecc-custom`:
+Load this checkout for one session:
+
+```bash
+claude --plugin-dir "/path/to/ecc-plugin"
+```
+
+Or add the marketplace and install:
+
+```bash
+claude plugin marketplace add khoantd/ecc-plugin
+claude plugin install ecc-custom@ecc-custom
+```
+
+Validate with `claude plugin validate .`.
+
+After load:
+
+- Skills: `/ecc-custom:<skill-name>` (example: `/ecc-custom:ecc-operating-charter`)
+- Agents: `ecc-custom:ecc-po`, `ecc-custom:ecc-be-dev`, and the other `ecc-*` roles
+
+### Grok Build
+
+Grok Build loads the Agent Plugins manifest at the repo root (`plugin.json`) and the Grok Build manifest at [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json). The Terminal UI also reads Claude Code plugin catalogs, so [`.claude-plugin/`](.claude-plugin/) works there as well.
+
+**Agents Window (local test):** copy this repo to `~/.cursor/plugins/local/ecc-custom`. Symlinks that resolve outside that folder are skipped. Reload the window, then confirm skills, agents, and rules in Customize.
+
+**Terminal UI:**
+
+```bash
+# one session
+grok --plugin-dir "/path/to/ecc-plugin"
+
+# or copy the checkout into the user plugin directory
+mkdir -p ~/.grok/plugins
+cp -R "/path/to/ecc-plugin" ~/.grok/plugins/ecc-custom
+```
+
+Start a session with `/ecc-operating-charter`. Depending on the surface, plugin skills may also appear with the `ecc-custom:` prefix.
+
+To import this repository as a Grok Build marketplace, use [`.cursor-plugin/marketplace.json`](.cursor-plugin/marketplace.json) (`ecc-custom`).
+
+### First session on any host
+
+1. Load the operating charter (`ecc-operating-charter`).
+2. Right-size the request: T1 hotfix, T2 story, T3 epic, or T4 incident.
+3. Dispatch the owning `ecc-*` role. Keep Maker ≠ Checker.
+4. Pause for explicit approval before installing skills, pushing to `main`, destructive database work, auth/secret changes, or live production mutations.
+
+### Installing upstream `affaan-m/ECC` alongside `ecc-custom`
 
 ```bash
 npm i -g ecc-universal
 ```
 
-This provides the `ecc`, `ecc-universal`, `ecc-install`, `ecc-memory-mcp`, `ecc-plan-canvas`, and `ecc-control-pane` CLIs globally.
+This installs the `ecc`, `ecc-universal`, `ecc-install`, `ecc-memory-mcp`, `ecc-plan-canvas`, and `ecc-control-pane` CLIs globally without colliding with `ecc-custom`.
 
 ---
 
-## The 9-Role SDLC Team (`agents/`)
+## The 9-role SDLC team (`agents/`)
 
 | Phase | Subagent | Mandate |
 | :---: | :--- | :--- |
@@ -52,7 +131,7 @@ This provides the `ecc`, `ecc-universal`, `ecc-install`, `ecc-memory-mcp`, `ecc-
 | **5** | [`ecc-devops.md`](agents/ecc-devops.md) | Gate 1 SAST/CI, feature flags, Docker/IaC, runbooks, incidents & Gate 5 release |
 | **All** | [`ecc-em.md`](agents/ecc-em.md) | Standups, capacity forecasting, DORA metrics, 15–20% tech-debt budget & retros |
 
-## 5-Gate Maker-Checker Sign-Off Chain
+## 5-gate Maker-Checker sign-off chain
 
 1. **Gate 1 · Automated Guardrails** (`ecc-devops` / CI) — `typecheck`, tests, SAST/lint, `<800` lines/file, zero `as any` / `console.log` / boundary leaks.
 2. **Gate 2 · Code & Design Conformance** (`ecc-solution-designer`) — coding format + exact match to ADRs, contracts, schema, threats & `DESIGN.md`.
@@ -62,9 +141,14 @@ This provides the `ecc`, `ecc-universal`, `ecc-install`, `ecc-memory-mcp`, `ecc-
 
 ---
 
-## Related Companion Plugins & Skills (Install via `/find-skills`)
+## Related companion plugins and skills
 
-This repository intentionally stays focused on the **ECC plugin itself** (no heavy third-party assets or external plugin bundles). Use **`/find-skills`** (`npx skills find` / `npx skills add`) or the **Antigravity Plugins Manager** to install the companion plugins and skills orchestrated by [`HOW-WE-WORK.md`](HOW-WE-WORK.md) and [`rules/AGENTS.md`](rules/AGENTS.md):
+This repository stays focused on the ECC plugin itself. Install companions with the host plugin manager, `/find-skills`, or:
+
+```bash
+npx skills find <topic>
+npx skills add <owner/repo>
+```
 
 | Companion | Skills / Components | Role in ECC |
 | :--- | :--- | :--- |
@@ -76,14 +160,8 @@ This repository intentionally stays focused on the **ECC plugin itself** (no hea
 | *(Optional)* **Mobbin** (`mobbin`) | `search`, `redesign-screen`, `best-practices` | Real-app UI reference patterns & redesign inspiration |
 | *(Optional)* **Graphify** (`graphify`) | `graphify` | Knowledge-graph indexing across codebases & documentation |
 
-> **Tip:** To discover or install any companion or domain-specific vertical skill dynamically, invoke `/find-skills` or run:
-> ```bash
-> npx skills find <topic>
-> npx skills add <owner/repo>
-> ```
-
 ---
 
 ## Attribution
 
-Based on [`affaan-m/ecc`](https://github.com/affaan-m/ecc) by Affaan Mustafa. See [`plugin.json`](plugin.json) for plugin metadata.
+Based on [`affaan-m/ecc`](https://github.com/affaan-m/ecc) by Affaan Mustafa. Host manifests: [`plugin.json`](plugin.json), [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json).

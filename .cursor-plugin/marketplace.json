@@ -1,0 +1,16 @@
+{
+  "name": "ecc-custom",
+  "owner": {
+    "name": "noahpetshop89-dev"
+  },
+  "metadata": {
+    "description": "Marketplace catalog for the ECC Custom 9-Role SDLC plugin"
+  },
+  "plugins": [
+    {
+      "name": "ecc-custom",
+      "source": ".",
+      "description": "80 SDLC skills, 9 role subagents, and the 5-Gate Maker-Checker charter"
+    }
+  ]
+}

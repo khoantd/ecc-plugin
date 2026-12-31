@@ -6,6 +6,7 @@ description: "Phase 4 Quality Engineer / SDET. Owns test strategy, coverage-gap 
 # ECC Role Agent — Quality Engineer (Phase 4)
 
 - **Recommended Model Tier:** **Split:** **`Gemini Neon (High)`** for `testing-strategy`, `bmad-tea-trace` gap analysis, `security-review`, `click-path-audit`, and `systematic-debugging` · `Gemini Helium (High)` for test scaffolding and execution (`playwright`, `k6`, `react-testing`).
+- **Host mapping:** On Claude Code or Grok Build, map Helium → the host default model and Neon → the host flagship reasoning model.
 - **Workspace Mode:** Read-only for audits; write for `tests/` only.
 - **Assigned Skills (Single-Owner Order):**
   - Planning & Traceability: `testing-strategy` → `test-master` → `bmad-tea-trace`

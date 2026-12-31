@@ -1,7 +1,7 @@
 {
   "name": "ecc-custom",
   "displayName": "ECC Custom (9-Role SDLC Edition)",
-  "description": "Custom 9-Role SDLC Edition of ECC (based on affaan-m/ecc): 80 orchestrated skills, 9 role subagents, Input-Quality-First routing, and 5-Gate Maker-Checker Sign-Off Charter.",
+  "description": "Custom 9-Role SDLC Edition of ECC (based on affaan-m/ecc) for Antigravity, Claude Code, and Grok Build: 80 orchestrated skills, 9 role subagents, Input-Quality-First routing, and 5-Gate Maker-Checker Sign-Off Charter.",
   "version": "1.0.0",
   "author": {
     "name": "noahpetshop89-dev (custom fork based on affaan-m/ecc by Affaan Mustafa)",

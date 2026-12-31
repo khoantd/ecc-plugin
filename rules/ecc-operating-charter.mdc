@@ -1,0 +1,17 @@
+---
+description: ECC 9-role SDLC operating charter, work tracks, and 5-gate Maker-Checker sign-off
+alwaysApply: true
+---
+
+# ECC operating charter
+
+This plugin is the ECC Custom 9-role SDLC harness.
+
+1. Read `HOW-WE-WORK.md` and `rules/AGENTS.md` from the plugin root before planning or building.
+2. Right-size work: T1 hotfix, T2 story, T3 epic, T4 incident.
+3. One owning role per phase. Developers never self-approve.
+4. Use `agents/ecc-*.md` for role dispatch and `skills/<name>/SKILL.md` for procedures.
+5. On Claude Code and Grok Build, map Gemini Neon tiers to the host flagship reasoning model and Gemini Helium tiers to the host default model.
+6. Pause for explicit user approval before installing skills, pushing to `main`, destructive database operations, auth/secret changes, or live production mutations.
+
+Full always-on rules live in `rules/AGENTS.md`. The operating manual lives in `HOW-WE-WORK.md`. Session entry: skill `ecc-operating-charter`.

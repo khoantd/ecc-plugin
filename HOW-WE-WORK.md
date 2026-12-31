@@ -180,7 +180,17 @@ When two roles, skills, or goals disagree, resolve strictly from **top to bottom
 
 ## 10. Subagent & Model-Tier Routing (Input-Quality First)
 
-Each role ships as a reusable subagent in `agents/ecc-*.md`. **Dispatch Rule (Mandatory for Multi-File Tasks):** Never run multi-file builds, audits, or Maker-Checker gates inline in the coordinator — delegate read-only roles (`0A`, `0B`, `1`, `2`, `4` audits, `EM`) directly via `invoke_subagent(TypeName: "ecc-*", Model: ...)`, and write/command roles (`3A`, `3B`, `4` test runs, `5`) via `invoke_subagent(TypeName: "self", Model: ...)` (or `define_subagent(EnableWriteTools: true)`) pinned to the role's model tier below. **Principle:** upstream input quality has 10× leverage — invest flagship reasoning (`Gemini Neon (High)`) in high-ambiguity definition, architecture, and audit stages (~15–20% of total tokens) so downstream execution (~75% of tokens) runs cleanly on **`Gemini Helium (High)`** with minimal rework (**50–65% total token savings** vs. all-Neon-High).
+Each role ships as a reusable subagent in `agents/ecc-*.md`. **Dispatch Rule (Mandatory for Multi-File Tasks):** Never run multi-file builds, audits, or Maker-Checker gates inline in the coordinator — delegate read-only roles (`0A`, `0B`, `1`, `2`, `4` audits, `EM`) to the matching `ecc-*` role agent, and run write/command roles (`3A`, `3B`, `4` test runs, `5`) in a write-capable worker pinned to the role's model tier below.
+
+**Host dispatch**
+
+| Host | How to invoke a role | Flagship (Neon) | Default (Helium) |
+| :--- | :--- | :--- | :--- |
+| Antigravity | `invoke_subagent(TypeName: "ecc-*", Model: ...)` | `Gemini Neon (High)` | `Gemini Helium (High)` |
+| Claude Code | Subagent `ecc-custom:ecc-*` (plugin agents) | Host flagship reasoning model | Host default / fast model |
+| Grok Build | Host subagent / persona using `agents/ecc-*.md` | Highest available reasoning model | Default Grok model |
+
+**Principle:** upstream input quality has 10× leverage — invest flagship reasoning in high-ambiguity definition, architecture, and audit stages (~15–20% of total tokens) so downstream execution (~75% of tokens) runs cleanly on the host default model with minimal rework (**50–65% total token savings** vs. all-flagship).
 
 - **Tier 1 — Define / Decide / Audit (High Ambiguity):** `Gemini Neon (High)` — *0A synthesis, 0B PR/FAQ, 1 BA PRD/AC, 2 SD, 3A auth/money/migrations, 4 strategy/audits/debug, 5 P0/chaos, EM `cto-advisor`.*
 - **Tier 2 — Complex Multi-File Build (Medium Ambiguity):** `Gemini Neon (Medium)` *(or `Orchestrator (Neon)`)* — *new multi-file BE services, new FE screens/motion.*

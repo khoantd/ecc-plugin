@@ -1,0 +1,14 @@
+{
+  "name": "ecc-custom",
+  "description": "Custom 9-Role SDLC Edition of ECC for Grok Build: 80 orchestrated skills, 9 role subagents, Input-Quality-First routing, and 5-Gate Maker-Checker Sign-Off Charter.",
+  "version": "1.0.0",
+  "author": {
+    "name": "noahpetshop89-dev (custom fork based on affaan-m/ecc by Affaan Mustafa)"
+  },
+  "homepage": "https://github.com/noahpetshop89-dev/ecc-plugin",
+  "repository": "https://github.com/noahpetshop89-dev/ecc-plugin",
+  "keywords": ["ecc", "sdlc", "agile", "skills", "agents"],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "rules": "./rules/"
+}
