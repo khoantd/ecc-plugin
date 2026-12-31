@@ -1,6 +1,6 @@
-# Everything Claude Code (ECC) — Antigravity Plugin
+# ECC Custom (9-Role SDLC Edition) — Antigravity Plugin
 
-A customized, full-lifecycle **Agile / Scrum Engineering Harness** for Antigravity, built on top of [`affaan-m/ecc`](https://github.com/affaan-m/ecc).
+A customized, full-lifecycle **Agile / Scrum Engineering Harness** (`plugins/ecc-custom`) for Antigravity, built on top of [`affaan-m/ECC`](https://github.com/affaan-m/ECC). Keep this folder named `ecc-custom` so it can coexist cleanly alongside upstream `affaan-m/ECC` (`"name": "ecc"`).
 
 - **80 SDLC Skills** (`skills/`) — from market discovery, PR/FAQs, and PRDs through DDD/system design, TypeScript/React/Next.js builds, Playwright/k6/chaos QA, AppSec review, CI/CD, and SRE ops.
 - **9 Reusable Role Subagents** (`agents/ecc-*.md`) — clear single-owner boundaries across Phases `0A` through `5`, plus cross-phase `EM` governance.
@@ -14,17 +14,27 @@ A customized, full-lifecycle **Agile / Scrum Engineering Harness** for Antigravi
 
 ## Quick Install
 
-Clone this repository into your Antigravity plugins directory:
+Clone this repository into your Antigravity plugins directory as `ecc-custom`:
 
 ```bash
-git clone https://github.com/noahpetshop89-dev/ecc-plugin.git ~/.gemini/config/plugins/ecc
+git clone https://github.com/noahpetshop89-dev/ecc-plugin.git ~/.gemini/config/plugins/ecc-custom
 ```
 
 On Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/noahpetshop89-dev/ecc-plugin.git "$env:USERPROFILE\.gemini\config\plugins\ecc"
+git clone https://github.com/noahpetshop89-dev/ecc-plugin.git "$env:USERPROFILE\.gemini\config\plugins\ecc-custom"
 ```
+
+### Installing Upstream `affaan-m/ECC` Alongside `ecc-custom`
+
+To pull the full upstream [`affaan-m/ECC`](https://github.com/affaan-m/ECC) distribution (`ecc-universal`, containing all upstream skills, agents, hooks, and CLIs) without colliding with `ecc-custom`:
+
+```bash
+npm i -g ecc-universal
+```
+
+This provides the `ecc`, `ecc-universal`, `ecc-install`, `ecc-memory-mcp`, `ecc-plan-canvas`, and `ecc-control-pane` CLIs globally.
 
 ---
 

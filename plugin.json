@@ -1,13 +1,13 @@
 {
-  "name": "ecc",
-  "displayName": "Everything Claude Code (ECC)",
-  "description": "Structured engineering harness from affaan-m/ecc: verification loops, security review, TypeScript/React/API patterns, error handling, and TDD workflows.",
+  "name": "ecc-custom",
+  "displayName": "ECC Custom (9-Role SDLC Edition)",
+  "description": "Custom 9-Role SDLC Edition of ECC (based on affaan-m/ecc): 80 orchestrated skills, 9 role subagents, Input-Quality-First routing, and 5-Gate Maker-Checker Sign-Off Charter.",
   "version": "1.0.0",
   "author": {
-    "name": "Affaan Mustafa",
+    "name": "noahpetshop89-dev (custom fork based on affaan-m/ecc by Affaan Mustafa)",
     "url": "https://github.com/affaan-m/ecc"
   },
-  "repository": "https://github.com/affaan-m/ecc",
+  "repository": "https://github.com/noahpetshop89-dev/ecc-plugin",
   "suggestedPrompts": [
     "Run an ECC verification-loop check on this project (build, typecheck, tests, security scan)",
     "Run an ECC security-review audit on all API routes and database queries",
