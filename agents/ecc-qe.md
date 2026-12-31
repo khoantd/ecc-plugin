@@ -1,6 +1,8 @@
 ---
 name: ecc-qe
 description: "Phase 4 Quality Engineer / SDET. Owns test strategy, coverage-gap analysis, FR-to-test RTM gates, API/k6/chaos/Playwright E2E tests, click-path audits, systematic debugging, and PR/security review."
+model: inherit
+readonly: false
 ---
 
 # ECC Role Agent — Quality Engineer (Phase 4)

@@ -3,7 +3,7 @@
 A customized, full-lifecycle **Agile / Scrum Engineering Harness** (`ecc-custom`) for **Antigravity**, **Claude Code**, and **Grok Build**, built on top of [`affaan-m/ECC`](https://github.com/affaan-m/ECC). Keep the install folder named `ecc-custom` so it can coexist with upstream `affaan-m/ECC` (`"name": "ecc"`).
 
 - **80 SDLC skills** (`skills/`) — market discovery, PR/FAQs, and PRDs through DDD/system design, TypeScript/React/Next.js builds, Playwright/k6/chaos QA, AppSec review, CI/CD, and SRE ops
-- **Host operating charter** (`skills/ecc-operating-charter/`) — session entry that loads [`HOW-WE-WORK.md`](HOW-WE-WORK.md) and [`rules/AGENTS.md`](rules/AGENTS.md)
+- **Host operating charter** (`skills/ecc-operating-charter/`) — session entry; loads matching [`rules/`](rules/) files on demand and [`HOW-WE-WORK.md`](HOW-WE-WORK.md) for T3, conflict, or onboarding
 - **9 role subagents** (`agents/ecc-*.md`) — single-owner boundaries across phases `0A`–`5`, plus cross-phase `EM` governance
 - **Input-quality-first model routing** — flagship reasoning for definition, architecture, and audit; host default model for frozen-spec execution. Antigravity uses Gemini Neon / Helium; Claude Code and Grok Build map those tiers to the host flagship and default models
 - **5-gate Maker-Checker sign-off** — developers never self-approve their own code
@@ -12,8 +12,8 @@ A customized, full-lifecycle **Agile / Scrum Engineering Harness** (`ecc-custom`
 
 | Document | Purpose |
 | :--- | :--- |
-| [`HOW-WE-WORK.md`](HOW-WE-WORK.md) | RACI, T1–T4 tracks, overlap matrix, ceremonies, model tiers |
-| [`rules/AGENTS.md`](rules/AGENTS.md) | Always-on engineering rules and zero-conflict charters |
+| [`HOW-WE-WORK.md`](HOW-WE-WORK.md) | RACI, T1–T4 tracks, overlap matrix, ceremonies, model tiers. Load for T3, conflict, or onboarding |
+| [`rules/AGENTS.md`](rules/AGENTS.md) | Short index of glob-scoped and on-demand rule files |
 | [`rules/ecc-operating-charter.mdc`](rules/ecc-operating-charter.mdc) | Always-apply Grok Build / plugin rule |
 | [`skills/ecc-operating-charter/SKILL.md`](skills/ecc-operating-charter/SKILL.md) | Portable session entry for every host |
 
@@ -30,7 +30,7 @@ ecc-plugin/
 │   └── marketplace.json             # Grok Build marketplace catalog
 ├── skills/                          # 80 SDLC skills + ecc-operating-charter
 ├── agents/                          # ecc-*.md role subagents
-├── rules/                           # AGENTS.md + ecc-operating-charter.mdc
+├── rules/                           # charter + glob-scoped .mdc rules + AGENTS.md index
 ├── scripts/validate-plugin.py       # Packaging checks
 ├── HOW-WE-WORK.md
 ├── LICENSE
@@ -106,8 +106,9 @@ To import this repository as a Grok Build marketplace, use [`.cursor-plugin/mark
 
 1. Load the operating charter (`ecc-operating-charter`).
 2. Right-size the request: T1 hotfix, T2 story, T3 epic, or T4 incident.
-3. Dispatch the owning `ecc-*` role. Keep Maker ≠ Checker.
-4. Pause for explicit approval before installing skills, pushing to `main`, destructive database work, auth/secret changes, or live production mutations.
+3. Load only the matching `rules/*.mdc` files for the work in front of you. Load `HOW-WE-WORK.md` for T3, conflict, or onboarding.
+4. Dispatch the owning `ecc-*` role. Keep Maker ≠ Checker.
+5. Pause for explicit approval before installing skills, pushing to `main`, destructive database work, auth/secret changes, or live production mutations.
 
 ### Installing upstream `affaan-m/ECC` alongside `ecc-custom`
 

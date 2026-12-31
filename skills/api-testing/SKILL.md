@@ -1,13 +1,6 @@
 ---
 name: api-testing
-description: >-
-  Test REST and GraphQL APIs with Playwright APIRequestContext, Supertest, or standalone
-  HTTP clients. Covers schema validation with Zod 4/AJV, auth flow testing, CRUD lifecycle
-  tests, error and header validation, pagination, and performance assertions. Use when:
-  "API test," "endpoint test," "REST test," "GraphQL test," "schema validation," "Postman replacement,"
-  "retry after a timeout," "lost response," "duplicate order on retry."
-  Not for: consumer-driven contract verification (Pact, broker) — use contract-testing; browser UI flows — use playwright-automation.
-  Related: contract-testing, test-data-management, ci-cd-integration, playwright-automation.
+description: Test REST and GraphQL APIs with Playwright, Supertest, or HTTP clients. Use for API tests, schema validation, auth flows, retries, or lost-response checks.
 license: MIT
 metadata:
   author: kindlmann
@@ -184,7 +177,7 @@ PUT and DELETE should preserve the intended state when repeated. Check state and
 - Supported auth flows exercised: successful login, invalid credentials, expiry, logout/revocation and the documented permission boundary; include refresh when implemented.
 - Schema validation assertions on response shape using Zod 4 or AJV (or, where neither may be installed, an exact key-set and field-type check) — not just `toHaveProperty` spot-checks.
 - Header assertions exist for at least `content-type` and any cache/rate-limit headers the API sets, asserted unconditionally.
-- Contract tests in place for any endpoint consumed by a different team or service (shared schema file; for consumer-driven verification use `contract-testing`).
+- Contract tests in place for any endpoint consumed by a different team or service (shared schema file; for consumer-driven verification use `contract-first`).
 - Genuine third-party calls (payment gateways, external SaaS) are mocked or virtualized; the API and its database run for real.
 - CI job for the suite exits 0 (green) against the test environment.
 
@@ -197,7 +190,7 @@ PUT and DELETE should preserve the intended state when repeated. Check state and
 
 ## Related Skills
 
-- **contract-testing** — Consumer-driven contract verification with Pact/broker; go there when a separate team consumes your API and you need guaranteed compatibility, not just a shared schema.
-- **playwright-automation** — Browser-based E2E testing, Page Object Model, and combined browser + API patterns.
-- **ci-cd-integration** — Running API test suites in CI pipelines, parallelization, and environment management.
-- **test-strategy** — Deciding what to test at the API layer vs. unit vs. E2E.
+- **contract-first** — Consumer-driven contract verification with Pact/broker; go there when a separate team consumes your API and you need guaranteed compatibility, not just a shared schema.
+- **playwright-best-practices** — Browser-based E2E testing, Page Object Model, and combined browser + API patterns.
+- **github-actions-templates** — Running API test suites in CI pipelines, parallelization, and environment management.
+- **testing-strategy** — Deciding what to test at the API layer vs. unit vs. E2E.

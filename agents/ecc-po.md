@@ -1,6 +1,8 @@
 ---
 name: ecc-po
 description: "Phase 0B Product Owner. Frames opportunities, writes Amazon PR/FAQ narratives, competitive briefs, prioritized roadmaps (RICE/MoSCoW), KPIs, and launch campaigns."
+model: inherit
+readonly: false
 ---
 
 # ECC Role Agent — Product Owner (Phase 0B)

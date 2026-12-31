@@ -1,14 +1,6 @@
 ---
 name: chaos-engineering
-description: >-
-  Validate system resilience through controlled fault injection. Covers hypothesis-driven
-  chaos experiments, failure injection types (network, service, infrastructure, dependency),
-  LitmusChaos/Chaos Mesh/AWS FIS/Gremlin/toxiproxy tooling, automated abort gating, game day
-  planning, and progressive chaos adoption. Use when: "chaos engineering," "fault injection,"
-  "resilience test," "game day," "failure recovery," "system reliability," "blast radius."
-  Not for: safe rollout flags/canary/dark launch during a release — use testing-in-production;
-  designing new tests from production telemetry — use observability-driven-testing.
-  Related: testing-in-production, observability-driven-testing, performance-testing, release-readiness, test-environments.
+description: Plan and review hypothesis-driven chaos experiments and fault injection. Use for resilience tests, game days, blast radius, or failure recovery.
 license: MIT
 metadata:
   author: kindlmann
@@ -459,9 +451,9 @@ If steps 1–3 cannot be demonstrated in staging, the experiment is not safe to 
 
 ## Related Skills
 
-- **testing-in-production** — for safe-rollout mechanics *during* a release (feature flags, canary, dark launch). Chaos engineering deliberately breaks things to find weaknesses; testing-in-production controls exposure so a breakage stays contained. Go there for the rollout, here for the fault injection.
-- **observability-driven-testing** — when production telemetry (traces, logs, error patterns) is the *input* that tells you which tests or experiments to design. It feeds the hypothesis; chaos engineering then proves or disproves it. Observability is also a hard prerequisite for safe chaos.
-- **performance-testing** — load testing complements chaos; combine load + fault for realistic failure scenarios (see k6 + xk6-disruptor).
+- **feature-flags-architect** — for safe-rollout mechanics *during* a release (feature flags, canary, dark launch). Chaos engineering deliberately breaks things to find weaknesses; feature-flags-architect controls exposure so a breakage stays contained. Go there for the rollout, here for the fault injection.
+- **distributed-tracing** — when production telemetry (traces, logs, error patterns) is the *input* that tells you which tests or experiments to design. It feeds the hypothesis; chaos engineering then proves or disproves it. Observability is also a hard prerequisite for safe chaos.
+- **k6** — load testing complements chaos; combine load + fault for realistic failure scenarios (see k6 + xk6-disruptor).
 - **release-readiness** — chaos experiment results feed into go/no-go release confidence assessments.
-- **test-environments** — pre-production environments are the safe starting point for chaos experiments.
-- **qa-metrics** — chaos experiment results (recovery time, error impact) are quality metrics worth tracking.
+- **deployment-patterns** — pre-production environments are the safe starting point for chaos experiments.
+- **metrics-review** — chaos experiment results (recovery time, error impact) are quality metrics worth tracking.

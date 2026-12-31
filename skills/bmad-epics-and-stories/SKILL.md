@@ -1,18 +1,6 @@
 ---
 name: bmad-epics-and-stories
-description: |
-  Solutioning flagship — shards a PRD + architecture into epics.md and individual
-  {epic}.{story}.{slug}.story.md context objects, the LAST planning artifact before
-  external dev handoff. Each story is a self-contained ~8K-token compiled context object:
-  Dev Notes with SOURCE CITATIONS back to prd.md/architecture.md, Acceptance Criteria,
-  Tasks/Subtasks mapped to ACs, Testing strategy, Dependency Maps, an explicit Owned
-  File/Module Scope list (the lever for parallel-conflict-free scheduling), and Learnings
-  from Previous Stories. Sized to one dev-day; split if larger; NO story points.
-  Use when the user says "shard the PRD", "create epics", "break the PRD into epics",
-  "break this epic into stories", "create stories", "create a story", "draft story files",
-  "generate the story for X", "prepare stories for dev", "mark the story ready for dev",
-  "validate this story", or "what stories are in this epic". Three intents: Create new
-  epics/stories, Update an existing story, or Validate a draft against the contract.
+description: Shard a PRD into epics and one-day stories with AC, owned file scope, and citations. Use when asked to create epics, draft stories, or validate a story.
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, TodoWrite
 ---
 

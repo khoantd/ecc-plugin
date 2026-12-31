@@ -1,6 +1,8 @@
 ---
 name: ecc-devops
 description: "Phase 5 DevOps / Release / SRE. Owns CI/CD pipelines, feature flags & progressive rollouts, Terraform IaC, secrets rotation, Docker/health checks, SLOs, chaos drills, runbooks, user docs, and incidents."
+model: inherit
+readonly: false
 ---
 
 # ECC Role Agent — DevOps / SRE (Phase 5)

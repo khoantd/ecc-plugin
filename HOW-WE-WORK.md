@@ -1,7 +1,7 @@
 # How We Work — ECC Team Operating Rule Book
 
-> **Scope:** Authoritative operating manual for the **9-Role Agile / Scrum ECC Team** (`77` ECC skills + Stitch, Taste & Emil — `100%` Big-Tech E2E SDLC parity).  
-> **Always-on summary:** Loaded via [rules/AGENTS.md](rules/AGENTS.md). Read this full rule book when planning Epics, running ceremonies, resolving role conflicts, or onboarding a new project.
+> **Scope:** Authoritative operating manual for the **9-Role Agile / Scrum ECC Team**. Inventory: **80 SDLC skills**, plus the `ecc-operating-charter` skill, plus optional companions (Stitch, Taste, Emil, find-skills).  
+> **Always-on summary:** Loaded via [rules/ecc-operating-charter.mdc](rules/ecc-operating-charter.mdc) and the [rules/AGENTS.md](rules/AGENTS.md) index. Read this full rule book for T3 epics, ceremonies, role conflicts, or onboarding.
 
 ---
 
@@ -11,7 +11,7 @@ Every piece of work belongs to **one owning role at a time**. Nobody skips a req
 
 | Phase | Role | Mandate | Primary Skills |
 | :---: | :--- | :--- | :--- |
-| **0A** | **Business Stakeholder** *(Domain & Market Analyst)* | Pure-business discovery, market/unit-economics validation, regulatory constraints, vertical skill discovery | `market-research`, `deep-research`, `ecommerce-growth-strategy`, `find-skills` |
+| **0A** | **Business Stakeholder** *(Domain & Market Analyst)* | Pure-business discovery, market/unit-economics validation, regulatory constraints, vertical skill discovery | `market-research`, `deep-research`, `ecommerce-growth-strategy`; optional companion `find-skills` |
 | **0B** | **PO** *(Product Owner)* | Value maximization, Amazon PR/FAQ Working Backwards narratives, competitor positioning, roadmap & RICE/MoSCoW prioritization, Sprint Goal, KPIs & outcomes | `bmad-prfaq`, `product-brainstorming`, `competitive-brief`, `marketing-campaign`, `roadmap-update`, `metrics-review`, `stakeholder-update` |
 | **1** | **BA** *(Business Analyst)* | Product brief elicitation, feedback synthesis, PRD/SRS + Mermaid diagrams, Epics/Stories + Given-When-Then AC + RTM | `bmad-product-brief`, `synthesize-research`, `write-spec`, `design-doc-mermaid`, `bmad-epics-and-stories`, `sprint-planning` |
 | **2** | **Solution Designer** *(Architect + UI/UX)* | Bounded contexts, NFR sizing, cloud/distributed patterns, TCO/DR, DB schema, contracts, threat mapping, SLOs, ADRs & UI/UX | `domain-driven-design`, `system-design`, `cloud-design-patterns`, `cloud-architect`, `ddia-systems`, `postgres-best-practices`, `api-design`, `contract-first`, `threat-mitigation-mapping`, `slo-implementation`, `architecture`, `documentation-and-adrs`, `impeccable` *(critique only)*, Stitch, Taste, Emil |
@@ -92,8 +92,8 @@ Pause and ask the **User** for explicit confirmation before executing any of the
 1. **Contract-First Unlocks Parallelism:** Freeze OpenAPI / AsyncAPI / JSON Schema / TypeScript DTO contracts in Phase 2 so **BE** and **FE** build simultaneously without drift.
 2. **One File, One Owner:** During parallel work (`bmad-epics-and-stories` / subagents), assign disjoint file paths per task. Shared files (`connection.ts`, `AGENTS.md`, `globals.css`) are edited sequentially by one owner.
 3. **Single-Owner Pipelines (No Redo Work):**
-   - **Solution Design Architecture:** Follow the 9-step order in [rules/AGENTS.md](rules/AGENTS.md).
-   - **Design & Frontend:** Follow the 6-stage Zero-Conflict Charter in [rules/AGENTS.md](rules/AGENTS.md).
+   - **Solution Design Architecture:** Follow the 9-step order in [rules/ecc-sdlc-routing.mdc](rules/ecc-sdlc-routing.mdc).
+   - **Design & Frontend:** Follow the 6-stage Zero-Conflict Charter in [rules/ecc-design-orchestration.mdc](rules/ecc-design-orchestration.mdc).
    - **All Other Roles (Discovery, Build/Refactor, QE, DevOps & EM):** Follow the **Full-Team Overlap Resolution Matrix** in Section 6A below.
 
 ---

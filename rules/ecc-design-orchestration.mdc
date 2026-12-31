@@ -1,0 +1,42 @@
+---
+description: Design and frontend zero-conflict charter for Stitch, Taste, Emil, Impeccable, and ECC UI skills.
+alwaysApply: false
+---
+
+# Design & Frontend Skill Orchestration (Zero-Conflict Charter)
+
+To prevent overlap and duplicate work across **Stitch**, **Taste**, **Emil**, and **ECC**, every design/FE concern has **one sole owner**. Never invoke silenced skills for a concern owned by another skill.
+
+## Single Owner per Concern
+
+| Concern | Sole Owner | Explicitly Do NOT Use Here |
+| :--- | :--- | :--- |
+| **Visual Mockups & Multi-Option Canvas** | **Stitch** (`explore-designs`, `edit-design`, `code-to-design`) | `impeccable` (`new-work`, `generate`), `taste` |
+| **Design System Tokens (`DESIGN.md`)** | **Stitch** (`design-md`) + **Taste** (`design-taste-frontend`) | `impeccable` (`document`, `extract`, `init`) |
+| **Aesthetic Craft, Layout & Anti-Slop** | **Taste** (`design-taste-frontend`) | `impeccable` (`polish`, `bolder`, `quieter`, `distill`, `colorize`, `typeset`, `layout`) |
+| **UX Copy, Labels & Error Messages** | **Taste** (`taste-copywriting`) | `impeccable` (`clarify`) |
+| **UX Heuristic, Cognitive Load & Persona Review** | **ECC / Impeccable** (`critique` playbook *only*) | Stitch `design-critique` *(cloud canvas comments only)* |
+| **React / Next.js Architecture & Perf** | **ECC** (`frontend-patterns`, `react-patterns`, `react-performance`, `nextjs-turbopack`) | `impeccable` (`optimize`) |
+| **Motion, Gestures, Haptics & Mobile Feel** | **Emil** (`emil-design-eng`, `choreograph`, `gestures`, `mobile-native`, `improve-animations`) | `impeccable` (`animate`, `delight`, `overdrive`), `frontend-patterns` |
+| **Accessibility & Interface Compliance** | **ECC** (`frontend-a11y`, `web-design-guidelines`) | `impeccable` (`audit`) |
+| **Worst-Case Data & Layout Shift (CLS)** | **Emil** (`break-ui`, `fix-layout-shift`) | `impeccable` (`harden`, `adapt`) |
+| **Interactive Button / State-Collision Audit** | **ECC** (`click-path-audit`) | `web-design-guidelines`, `systematic-debugging` |
+| **Component & E2E Tests** | **ECC** (`react-testing`, `e2e-testing`) | — |
+
+> **Impeccable scope lock:** Restrict `impeccable` strictly to its `critique` playbook (Nielsen 10-heuristics, cognitive load, novice vs. power-user personas). Do not run its other sub-commands when Taste, Emil, or ECC own that concern.
+
+## Ordered 6-Stage Execution Pipeline
+
+1. **Prior Art *(optional)*:** Emil (`ui-research`)
+2. **Explore & Direction *(Solution Designer)*:** Stitch (`explore-designs` / `design-md`) → Taste (`design-taste-frontend`)
+3. **Pre-Build UX Critique *(Solution Designer)*:** Impeccable (`critique` only) → Taste (`taste-copywriting`)
+4. **Build Structure & Logic *(FE Dev)*:** ECC (`frontend-patterns`, `react-patterns`, `react-performance`, `nextjs-turbopack`, `frontend-a11y`) + Taste (`design-taste-frontend`)
+5. **Motion & Mobile Polish *(FE Dev)*:** Emil (`emil-design-eng`, `choreograph`, `gestures`, `mobile-native`)
+6. **Verify & Stress-Test *(QE)*:** ECC (`web-design-guidelines`, `click-path-audit`, `react-testing`, `e2e-testing`) + Emil (`break-ui`, `fix-layout-shift`)
+
+## Conflict Precedence Ladder
+
+1. **Correctness & Accessibility:** `frontend-a11y` + `click-path-audit` + `web-design-guidelines` override aesthetics or motion.
+2. **Motion & Performance:** `emil-design-eng` + `fix-layout-shift` + `react-performance` override any animation/effect from Taste, Stitch, or Impeccable.
+3. **Visual Direction & Copy:** `DESIGN.md` + `design-taste-frontend` + `taste-copywriting` override generic suggestions from `impeccable` or `frontend-patterns`.
+4. **Simplicity for Junior Users:** `impeccable` (`critique` cognitive-load findings) overrides extra UI chrome or visual density.

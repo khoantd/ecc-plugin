@@ -1,17 +1,20 @@
 ---
 name: ecc-operating-charter
-description: Load the ECC 9-role SDLC operating charter, tracks, RACI, and 5-gate Maker-Checker sign-off. Use at session start, when sizing work (T1–T4), dispatching ecc-* role agents, resolving skill overlap, or when the user asks how this plugin should work in Claude Code, Grok Build, or Antigravity.
+description: Load the ECC 9-role SDLC operating charter, tracks, and 5-gate Maker-Checker sign-off. Use at session start, when sizing T1–T4 work, dispatching ecc-* roles, or resolving skill overlap.
 ---
 
 # ECC Operating Charter
 
-This skill is the host-portable entry point for the ECC Custom harness. Claude Code does not load a plugin-root `CLAUDE.md`; Grok Build and Antigravity load plugin rules separately. Always read the source files below from the plugin root (the directory that contains `plugin.json`, `skills/`, `agents/`, and `rules/`).
+This skill is the host-portable entry point for the ECC Custom harness. Claude Code does not load a plugin-root `CLAUDE.md`; Grok Build and Antigravity load plugin rules separately. Read the source files below from the plugin root (the directory that contains `plugin.json`, `skills/`, `agents/`, and `rules/`).
 
-## Load these files first
+## Load these files
 
-1. [`HOW-WE-WORK.md`](../../HOW-WE-WORK.md) — RACI, T1–T4 tracks, overlap matrix, ceremonies, model tiers
-2. [`rules/AGENTS.md`](../../rules/AGENTS.md) — always-on engineering rules and zero-conflict charters
-3. Matching role file in [`agents/`](../../agents/) when a phase owner is required
+1. [`rules/ecc-operating-charter.mdc`](../../rules/ecc-operating-charter.mdc) — always-on charter
+2. Matching files under [`rules/`](../../rules/) for the work in front of you (security, TypeScript, testing, SDLC routing, design orchestration)
+3. [`HOW-WE-WORK.md`](../../HOW-WE-WORK.md) — only for T3 epics, role conflict, ceremonies, or onboarding
+4. Matching role file in [`agents/`](../../agents/) when a phase owner is required
+
+[`rules/AGENTS.md`](../../rules/AGENTS.md) is the short index of those rule files.
 
 ## How to run work
 

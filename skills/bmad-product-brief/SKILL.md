@@ -1,22 +1,6 @@
 ---
 name: bmad-product-brief
-description: |
-  Lean facilitator for creating, updating, and validating a product brief — the
-  Analysis-phase foundation of the BMAD Method. Captures problem statement, target
-  users, core features, goals, constraints, and success metrics.
-
-  Use when the user says: "create a product brief", "I need a product brief",
-  "let's do discovery", "help me define my product", "what problem are we solving",
-  "capture our product vision", "update the product brief", "validate the brief",
-  "check if the brief is complete", "run discovery", "start a product brief",
-  "brainstorm the product", or "I want to plan a product".
-
-  Supports three intents:
-  - Create — guided discovery conversation that fills and writes the brief
-  - Update — amends one or more sections in an existing brief
-  - Validate — completeness check against all required sections
-
-  Output is a planning artifact only — no code is written or run.
+description: "Create, update, or validate a product brief: problem, users, features, goals, and metrics. Use for discovery or when asked for a product brief."
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, TodoWrite
 ---
 

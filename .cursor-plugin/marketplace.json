@@ -1,7 +1,8 @@
 {
   "name": "ecc-custom",
   "owner": {
-    "name": "khoantd"
+    "name": "khoantd",
+    "url": "https://github.com/khoantd/ecc-plugin"
   },
   "metadata": {
     "description": "Marketplace catalog for the ECC Custom 9-Role SDLC plugin"

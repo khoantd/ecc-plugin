@@ -1,6 +1,8 @@
 ---
 name: ecc-solution-designer
 description: "Phase 2 Solution Designer (Architect + UI/UX). Owns DDD bounded contexts, system design/NFRs, cloud patterns/TCO, DB schema, contract-first APIs, threat mapping, SLOs, ADRs, and UI/UX critique."
+model: inherit
+readonly: false
 ---
 
 # ECC Role Agent — Solution Designer (Phase 2)

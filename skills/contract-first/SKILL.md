@@ -1,6 +1,6 @@
 ---
 name: contract-first
-description: Coordinate frontend/backend or service-to-service work through one authoritative machine-checkable contract (OpenAPI, AsyncAPI, Protocol Buffers, or JSON Schema), with generated consumer types and contract-verified integration. Use when parallel consumer and provider work must evolve an API or event schema without field drift, mock/production shape mismatch, or one side silently redefining the interface.
+description: Keep one machine-checkable API or event contract for parallel frontend and backend work. Use when OpenAPI, AsyncAPI, protobuf, or JSON Schema must stay aligned.
 metadata:
   origin: ECC
 ---

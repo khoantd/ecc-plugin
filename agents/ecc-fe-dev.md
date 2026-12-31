@@ -1,6 +1,8 @@
 ---
 name: ecc-fe-dev
 description: "Phase 3B Frontend Engineer. Builds accessible, responsive React/Next.js UI from DESIGN.md tokens and frozen DTOs, with compositor-only Emil motion, safe refactoring, and component tests."
+model: inherit
+readonly: false
 ---
 
 # ECC Role Agent — Frontend Engineer (Phase 3B)

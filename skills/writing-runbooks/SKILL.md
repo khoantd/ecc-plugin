@@ -1,11 +1,11 @@
 ---
 name: writing-runbooks
-description: "Load when writing anything a person will carry out step by step: runbooks, setup and release procedures, migration or deprecation guides, troubleshooting entries, or operational checklists. Builds on technical-writing: load both."
+description: Write executable runbooks, setup and release procedures, migration guides, and operational checklists. Pair with documentation-writer.
 ---
 
 # Writing runbooks
 
-**REQUIRED BACKGROUND:** the `technical-writing` skill (hard rules, truth rules, style).
+**REQUIRED BACKGROUND:** the `documentation-writer` skill (hard rules, truth rules, style).
 
 ## Overview
 
@@ -15,7 +15,7 @@ Write from a real run: every step one actually taken, every failure named one th
 
 ## When to invoke, and not
 
-Invoke for anything a person will execute: runbooks, setup and release procedures, troubleshooting entries, operational checklists, and the operator-facing strings inside a system. Do NOT invoke for design rationale (`writing-design-docs`) or for reference material nobody executes. If the procedure has not been run at least once, either run it first or label the document a draft; publishing an untested procedure as a runbook is the defect, not the labeling.
+Invoke for anything a person will execute: runbooks, setup and release procedures, troubleshooting entries, operational checklists, and the operator-facing strings inside a system. Do NOT invoke for design rationale (`documentation-and-adrs`) or for reference material nobody executes. If the procedure has not been run at least once, either run it first or label the document a draft; publishing an untested procedure as a runbook is the defect, not the labeling.
 
 ## Structure
 
@@ -56,7 +56,7 @@ Order diagnostic steps cheapest first. Group entries by failure class. Cross-lin
 
 ## Migration and deprecation guides
 
-A migration guide is a runbook whose subject is the change itself: everything above applies, plus five rules of its own. The argument for the migration is a design doc (`writing-design-docs`), the decision to deprecate is an ADR (`recording-decisions`), the announcement is a changelog entry (`writing-changelogs`); this section covers only the guide the reader executes.
+A migration guide is a runbook whose subject is the change itself: everything above applies, plus five rules of its own. The argument for the migration is a design doc (`documentation-and-adrs`), the decision to deprecate is an ADR (`documentation-and-adrs`), the announcement is a changelog entry (`documentation-writer`); this section covers only the guide the reader executes.
 
 1. **History is the content here, stated positively.** The before/after comparison is the job, not a violation: this is the document class the no-history hard rule explicitly carves out. Write "the tag now replaces the manual version bump" freely; that sentence is banned everywhere else and load-bearing here.
 2. **The mapping table is the core artifact.** Old to new per behavior, config key, command, or API, one row each. Prose explains the rows that need it; the table carries the migration.

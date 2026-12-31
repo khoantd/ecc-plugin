@@ -1,15 +1,17 @@
 ---
-name: Agent Continuity
-description: Cross-tool session handoff and resume via .agent/SESSION.md
+name: agent-continuity
+description: Hand off and resume work through .agent/SESSION.md across Cursor, Claude Code, Grok Build, and Kiro.
 ---
 
 # Agent Continuity Skill
 
 ## Purpose
 
-Keep **Cursor**, **Claude Code**, and **Kiro** aligned on the same in-flight work using committed **`.agent/SESSION.md`**.
+Keep **Cursor**, **Claude Code**, **Grok Build**, **Antigravity**, and **Kiro** aligned on in-flight work using **`.agent/SESSION.md`** in the project under development.
 
-**Applies to every agent persona** (`.cursor/agents/*.md` and synced copies) — not only the default agent. When you @ mention or adopt a persona, SESSION read/update rules are still mandatory.
+Workspace overlays such as `.cursor/commands/`, `.claude/commands/`, or Kiro steering files are optional. Plugin users who only installed `ecc-custom` still use this skill: create `.agent/SESSION.md` if it is missing, then resume and hand off from that file.
+
+This skill applies to every ECC role agent in `agents/ecc-*.md`.
 
 ---
 
@@ -17,68 +19,53 @@ Keep **Cursor**, **Claude Code**, and **Kiro** aligned on the same in-flight wor
 
 | Situation | Action |
 |-----------|--------|
-| First agent session (`onboarding.complete` missing) | **Understand** — map structure, then continue user request |
-| New chat, same feature | **Resume** — read SESSION first |
-| End of session | **Handoff** — update SESSION |
-| Switch IDE/tool | **Handoff** then **Resume** in new tool |
-| Switch persona | Update Meta `persona`; handoff notes for next role |
-| Phase change (plan → build) | Update Meta `phase` |
+| First session on a project and `.agent/PROJECT.md` is missing | Map the repo into `.agent/PROJECT.md`, then continue the user request |
+| New chat, same feature | Resume — read SESSION first |
+| End of session | Handoff — update SESSION |
+| Switch IDE or host | Handoff, then Resume on the next host |
+| Switch ECC role | Update Meta `persona`; leave handoff notes for the next role |
+| Phase change | Update Meta `phase` |
+
+---
+
+## SESSION schema
+
+```markdown
+# Agent session
+
+## Meta
+Updated, Phase (spec|plan|build|test|review|debug), Tool, optional Persona
+
+## Goal
+## Done
+## In progress
+## Next
+## Decisions
+## Gotchas
+## Pointers
+```
+
+Never store secrets, tokens, or PII in SESSION. Use issue links, commit SHAs, and file paths.
 
 ---
 
 ## Handoff checklist
 
 - [ ] Meta: date, phase, tool, persona
-- [ ] Goal still accurate (one paragraph)
-- [ ] Done: bullets with paths/commits
-- [ ] In progress + blockers
-- [ ] Next: numbered for next agent
-- [ ] Decisions: non-obvious choices
-- [ ] Gotchas: failures, test commands, env
-- [ ] Pointers: spec, tasks, branch, key files
-- [ ] `tasks/todo.md` synced
-- [ ] No secrets or PII in SESSION
+- [ ] Goal still accurate
+- [ ] Done / In progress / Next are current
+- [ ] Decisions and gotchas captured
+- [ ] Pointers list spec, branch, and key files
+- [ ] No secrets or PII
 
 ---
-
-## First-run checklist
-
-- [ ] Confirm `.agent/onboarding.complete` is missing
-- [ ] Follow `.cursor/commands/understand-project.md`
-- [ ] Write `.agent/PROJECT.md` from template
-- [ ] Create `.agent/onboarding.complete`
-- [ ] Present structure summary to user
-- [ ] Continue user's original request
 
 ## Resume checklist
 
 - [ ] Read `.agent/PROJECT.md` if present
 - [ ] Read `.agent/SESSION.md`
-- [ ] Read `tasks/todo.md` if linked
-- [ ] Read SPEC if linked
-- [ ] `git status` vs SESSION expectations
-- [ ] Run sanity build/test if Gotchas say so
-- [ ] Post resumption summary to user
-- [ ] Execute first **Next** step via workflow command
+- [ ] Read the linked spec or task list if present
+- [ ] Confirm git status matches SESSION
+- [ ] Continue the first Next item
 
----
-
-## SESSION schema
-
-See **`.agent/SESSION.template.md`** for the canonical sections.
-
----
-
-## Commands
-
-| Command | File |
-|---------|------|
-| `/understand` | `.cursor/commands/understand-project.md` |
-| `/handoff` | `.cursor/commands/handoff.md` (`.claude/`, `.kiro/`) |
-| `/resume` | `.cursor/commands/resume.md` |
-
----
-
-## Optional history
-
-Copy SESSION to `.agent/history/YYYY-MM-DD-slug.md` at milestones; commit for audit trail.
+If `.agent/SESSION.md` is missing, survey the repo, write the file, and continue.

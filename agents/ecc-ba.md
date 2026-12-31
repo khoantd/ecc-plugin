@@ -1,6 +1,8 @@
 ---
 name: ecc-ba
 description: "Phase 1 Business Analyst. Runs guided product-brief discovery, synthesizes user feedback, writes PRDs/SRS with Mermaid diagrams, and shards Epics/Stories with Given-When-Then AC and RTM."
+model: inherit
+readonly: false
 ---
 
 # ECC Role Agent — Business Analyst (Phase 1)

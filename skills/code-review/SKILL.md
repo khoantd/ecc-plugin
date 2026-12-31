@@ -1,6 +1,6 @@
 ---
-name: Code Review & Quality
-description: Five-axis code review for comprehensive quality assessment
+name: code-review
+description: Five-axis code review for correctness, readability, architecture, security, and performance.
 ---
 
 # Code Review & Quality Skill

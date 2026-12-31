@@ -29,7 +29,7 @@
 | `.cursor-plugin/` | Grok Build plugin + marketplace manifests |
 | `README.md` | Install for Antigravity, Claude Code, and Grok Build |
 | `HOW-WE-WORK.md` | Full operating manual: RACI, T1–T4 tracks, overlap matrix, ceremonies, model tiers |
-| `rules/` | Always-on ECC rules (`AGENTS.md`) and Grok always-apply charter (`.mdc`) |
+| `rules/` | Always-apply charter (`.mdc`), glob-scoped engineering rules, and `AGENTS.md` index |
 | `agents/` | Nine SDLC role subagents (`ecc-*.md`) |
 | `skills/` | 80 SDLC skills plus `ecc-operating-charter` |
 | `.cursor/` `.claude/` `.kiro/` `.agents/` | Multi-IDE agent scaffolding (Cursor is canonical; sync with `npm run sync:all` if a manifest exists) |
@@ -54,6 +54,7 @@
 - `HOW-WE-WORK.md`
 - `rules/AGENTS.md`
 - `rules/ecc-operating-charter.mdc`
+- `rules/ecc-*.mdc`
 - `agents/ecc-*.md`
 - `skills/ecc-operating-charter/SKILL.md`
 - `skills/verification-loop/SKILL.md`

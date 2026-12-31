@@ -1,16 +1,6 @@
 ---
 name: release-readiness
-description: >-
-  Validate release readiness with evidence-based go/no-go decisions. Covers go/no-go
-  checklists, smoke test suite design, staged rollout validation, rollback criteria
-  and procedures, and post-deployment verification. Ensures release confidence comes
-  from data, not feelings. Use when: "release ready," "go/no-go," "smoke test,"
-  "release checklist," "rollback plan," "staged rollout," "canary deploy."
-  Not for: safe-release techniques (flags, canary, dark launch) applied during the
-  rollout itself — use testing-in-production; scheduled probes that run continuously
-  after release — use synthetic-monitoring; designing new tests from prod telemetry —
-  use observability-driven-testing.
-  Related: testing-in-production, qa-metrics, ci-cd-integration, ai-system-testing.
+description: Make an evidence-based go/no-go with smoke tests, rollout checks, and rollback criteria. Use when asked if a release is ready or a rollback plan exists.
 license: MIT
 metadata:
   author: kindlmann
@@ -263,7 +253,7 @@ AI features need a distinct rollout pattern: prompt versions and model IDs are c
 4. Cost guardrail: a budget circuit breaker that fails the feature open (graceful fallback) when a model's per-request cost spikes.
 5. Kill switch: a single flag that disables the AI path and routes to a deterministic fallback or a "feature unavailable" state — testable in staging before launch.
 
-See `ai-system-testing` for prompt-level eval test patterns and `testing-in-production` for canary metric design.
+See `testing-strategy` for prompt-level eval test patterns and `feature-flags-architect` for canary metric design.
 
 ---
 
@@ -460,11 +450,11 @@ Pass criteria: health returns `healthy`, status is `200` within your latency bud
 
 ## Related Skills
 
-- `testing-in-production` — Overlaps directly with progressive rollout. Go there for the safe-release *techniques* (flags, canary, dark launch, guardrail metrics) applied while shipping; come here for the go/no-go *decision* that gates the release.
-- `synthetic-monitoring` — Scheduled probes that run continuously after release. Release-readiness covers the one-shot post-deploy verification window; synthetic-monitoring covers ongoing SLA validation.
-- `qa-metrics` — Source of the DORA evidence (change failure rate, MTTR) and error/pass-rate numbers you cite in go/no-go decisions and rollback thresholds.
-- `ci-cd-integration` — The CI pipeline must be green as a prerequisite; go there to build the pipeline, come here to gate on it.
-- `ai-system-testing` — When releasing AI/LLM features: prompt-version eval tests and kill-switch design. The rollout pattern here points at it.
-- `compliance-testing` — EU AI Act / EAA / GDPR requirements that may legally gate a release before go/no-go.
-- `playwright-automation` — Smoke tests are often implemented here; go there for the test structure, come here for which journeys are smoke-critical.
-- `quality-postmortem` — When a release goes wrong, the postmortem feeds the missing check back into this go/no-go checklist.
+- `feature-flags-architect` — Overlaps directly with progressive rollout. Go there for the safe-release *techniques* (flags, canary, dark launch, guardrail metrics) applied while shipping; come here for the go/no-go *decision* that gates the release.
+- `slo-implementation` — SLIs, SLOs, and ongoing reliability targets. Release-readiness covers the one-shot post-deploy verification window; slo-implementation covers the longer-lived error budget.
+- `metrics-review` — Source of the DORA evidence (change failure rate, MTTR) and error/pass-rate numbers you cite in go/no-go decisions and rollback thresholds.
+- `github-actions-templates` — The CI pipeline must be green as a prerequisite; go there to build the pipeline, come here to gate on it.
+- `testing-strategy` — When releasing AI/LLM features: prompt-version eval tests and kill-switch design. The rollout pattern here points at it.
+- `security-review` — EU AI Act / EAA / GDPR requirements that may legally gate a release before go/no-go.
+- `playwright-best-practices` — Smoke tests are often implemented here; go there for the test structure, come here for which journeys are smoke-critical.
+- `postmortem-writing` — When a release goes wrong, the postmortem feeds the missing check back into this go/no-go checklist.

@@ -1,6 +1,8 @@
 ---
 name: ecc-be-dev
 description: "Phase 3A Backend Engineer. Implements services, repositories, Zod-validated API routes, zero-downtime DB migrations, OAuth/webhooks, tracing, safe refactoring, and TDD unit/integration tests."
+model: inherit
+readonly: false
 ---
 
 # ECC Role Agent — Backend Engineer (Phase 3A)

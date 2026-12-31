@@ -1,6 +1,8 @@
 ---
 name: ecc-em
 description: "Cross-Phase Engineering Manager. Governs delivery flow, daily standups, capacity forecasting, DORA metrics, monthly 15-20% tech-debt & architecture deepening, people growth, retros, and session continuity."
+model: inherit
+readonly: false
 ---
 
 # ECC Role Agent — Engineering Manager (Cross-Phase)
