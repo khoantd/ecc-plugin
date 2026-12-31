@@ -1,0 +1,16 @@
+{
+  "name": "ecc",
+  "displayName": "Everything Claude Code (ECC)",
+  "description": "Structured engineering harness from affaan-m/ecc: verification loops, security review, TypeScript/React/API patterns, error handling, and TDD workflows.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Affaan Mustafa",
+    "url": "https://github.com/affaan-m/ecc"
+  },
+  "repository": "https://github.com/affaan-m/ecc",
+  "suggestedPrompts": [
+    "Run an ECC verification-loop check on this project (build, typecheck, tests, security scan)",
+    "Run an ECC security-review audit on all API routes and database queries",
+    "Apply ECC TypeScript and error-handling standards to the latest changes"
+  ]
+}
